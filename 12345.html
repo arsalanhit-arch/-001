@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لیست قیمت خدمات برق ساختمان</title>
+<style>
+    body {
+        font-family: 'Vazir', sans-serif;
+        background-color: #f4f6f9;
+        margin: 0;
+        padding: 20px;
+        color: #333;
+    }
+    h1 {
+        text-align: center;
+        color: #2c3e50;
+    }
+    input[type="text"] {
+        display: block;
+        margin: 15px auto;
+        padding: 10px;
+        width: 60%;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+        text-align: center;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: #fff;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+    th, td {
+        padding: 12px;
+        text-align: center;
+        border-bottom: 1px solid #e0e0e0;
+    }
+    th {
+        background-color: #2e86de;
+        color: #fff;
+        cursor: pointer;
+    }
+    tr:hover {
+        background-color: #f1f1f1;
+    }
+    .price {
+        color: #27ae60;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<h1>لیست قیمت خدمات برق ساختمان</h1>
+
+<input type="text" id="searchInput" placeholder="🔍 جستجو در جدول..." onkeyup="searchTable()">
+
+<table id="priceTable">
+    <thead>
+        <tr>
+            <th onclick="sortTable(0)">ردیف</th>
+            <th onclick="sortTable(1)">شرح فعالیت</th>
+            <th onclick="sortTable(2)">واحد</th>
+            <th onclick="sortTable(3)">قیمت (تومان)</th>
+            <th>توضیحات</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>اجرای خط‌کشی روی دیوار جهت شیار زنی</td>
+            <td>متر طول</td>
+            <td class="price">6,000</td>
+            <td>به ازای هر متر طول</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>پیاده کردن نقشه روی دیوار</td>
+            <td>متر طول</td>
+            <td class="price">6,875</td>
+            <td>تهیه نقشه ازبیلت به صورت دستی</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>اجرای شیارزنی بر روی سفال و لیکا</td>
+            <td>متر طول</td>
+            <td class="price">30,000</td>
+            <td>دو لوله بدون آستر</td>
+        </tr>
+        <!-- 🔽 بقیه ردیف‌ها رو اینجا اضافه کن -->
+    </tbody>
+</table>
+
+<script>
+function searchTable() {
+    const input = document.getElementById("searchInput");
+    const filter = input.value.toLowerCase();
+    const table = document.getElementById("priceTable");
+    const tr = table.getElementsByTagName("tr");
+    for (let i = 1; i < tr.length; i++) {
+        const rowText = tr[i].textContent.toLowerCase();
+        tr[i].style.display = rowText.includes(filter) ? "" : "none";
+    }
+}
+
+function sortTable(n) {
+    const table = document.getElementById("priceTable");
+    let rows, switching = true, dir = "asc", switchcount = 0;
+    while (switching) {
+        switching = false;
+        rows = table.rows;
+        for (let i = 1; i < rows.length - 1; i++) {
+            let shouldSwitch = false;
+            const x = rows[i].getElementsByTagName("TD")[n];
+            const y = rows[i + 1].getElementsByTagName("TD")[n];
+            if (dir === "asc" && x.innerHTML.toLowerCase() > y.innerHTML.toLowerCase()) shouldSwitch = true;
+            else if (dir === "desc" && x.innerHTML.toLowerCase() < y.innerHTML.toLowerCase()) shouldSwitch = true;
+            if (shouldSwitch) {
+                rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+                switching = true;
+                switchcount++;
+                break;
+            }
+        }
+        if (switchcount === 0 && dir === "asc") {
+            dir = "desc";
+            switching = true;
+        }
+    }
+}
+</script>
+
+</body>
+</html>
